@@ -1,0 +1,18 @@
+[
+  {
+    "id": "4c2f892d-96a1-43dc-83b4-d6d31e7d64f9",
+    "title": "3233r",
+    "amount": 324.0,
+    "category": "utilities",
+    "date": "2026-08-01",
+    "note": "432"
+  },
+  {
+    "id": "f028c72f-f063-4c9b-88e8-e684c62bb2cd",
+    "title": "3242",
+    "amount": 323.0,
+    "category": "food",
+    "date": "2026-08-06",
+    "note": "32113"
+  }
+]

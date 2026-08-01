@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Expense Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">₹</span>
+        <span class="brand-name">ExpenseIQ</span>
+      </div>
+      <p class="brand-tagline">Track every rupee, understand every pattern.</p>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Summary cards -->
+    <section class="summary-grid" id="summaryGrid">
+      <div class="card card--total">
+        <span class="card-label">Total Spent</span>
+        <span class="card-value" id="totalSpent">₹0.00</span>
+      </div>
+      <!-- Category cards injected by JS -->
+    </section>
+
+    <!-- Add expense form -->
+    <section class="panel">
+      <h2 class="panel-title">Add Expense</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" type="text" placeholder="e.g. Lunch at office" maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">— select —</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="utilities">Utilities</option>
+            <option value="health">Health</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="shopping">Shopping</option>
+            <option value="education">Education</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" />
+        </div>
+        <div class="field field--full">
+          <label for="note">Note <span class="optional">(optional)</span></label>
+          <input id="note" type="text" placeholder="Any extra detail…" />
+        </div>
+        <div class="field field--full">
+          <button class="btn btn--primary" id="addBtn">Add Expense</button>
+          <span class="form-msg" id="formMsg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter + table -->
+    <section class="panel">
+      <div class="table-header">
+        <h2 class="panel-title">Expenses</h2>
+        <div class="filter-row">
+          <select id="filterCategory">
+            <option value="">All categories</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="utilities">Utilities</option>
+            <option value="health">Health</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="shopping">Shopping</option>
+            <option value="education">Education</option>
+            <option value="other">Other</option>
+          </select>
+          <button class="btn btn--ghost" id="refreshBtn">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="expense-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th class="right">Amount</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="expenseBody">
+            <tr class="empty-row"><td colspan="6">No expenses yet. Add one above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
